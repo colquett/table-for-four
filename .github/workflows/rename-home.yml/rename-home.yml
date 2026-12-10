@@ -1,0 +1,18 @@
+name: Rename home page
+on:
+  workflow_dispatch:
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename recipe-site.html to index.html
+        run: |
+          mv recipe-site.html index.html
+          git config user.name "colquett"
+          git config user.email "colqutd@gmail.com"
+          git add -A
+          git commit -m "Rename recipe-site.html to index.html"
+          git push
